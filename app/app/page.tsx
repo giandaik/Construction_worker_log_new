@@ -223,7 +223,7 @@ export default async function HomePage() {
         )}
 
         <section className="mt-10 grid gap-8 lg:grid-cols-3">
-          <div className="animate-fade-up lg:col-span-2" style={{ animationDelay: '80ms' }}>
+          <div className="animate-fade-up min-w-0 lg:col-span-2" style={{ animationDelay: '80ms' }}>
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-xl font-bold uppercase">Recent work logs</h2>
               <Button variant="ghost" size="sm" asChild>
@@ -279,7 +279,7 @@ export default async function HomePage() {
             )}
           </div>
 
-          <div className="animate-fade-up space-y-8" style={{ animationDelay: '160ms' }}>
+          <div className="animate-fade-up min-w-0 space-y-8" style={{ animationDelay: '160ms' }}>
             <div>
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="text-xl font-bold uppercase">Projects</h2>

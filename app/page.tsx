@@ -72,7 +72,7 @@ const copy = {
         desc: "Projects, people, exports and the full history — for the desk that keeps the file.",
       },
     ],
-    platformLine: "Native builds for iPhone and iPad · Android build in test · runs in any modern browser",
+    platformLine: "Native apps for iPhone, iPad and Android · runs in any modern browser",
     f8t: "Invitation-only access",
     f8d:
       "No stray accounts. People request access, your organisation approves the request, and the invitation arrives by email with the right role already attached.",
@@ -201,7 +201,7 @@ const copy = {
         desc: "Έργα, άνθρωποι, εξαγωγές και πλήρες ιστορικό — για το γραφείο που κρατά τον φάκελο.",
       },
     ],
-    platformLine: "Native εφαρμογές για iPhone και iPad · Android σε δοκιμή · τρέχει σε κάθε σύγχρονο browser",
+    platformLine: "Native εφαρμογές για iPhone, iPad και Android · τρέχει σε κάθε σύγχρονο browser",
     f8t: "Πρόσβαση μόνο με πρόσκληση",
     f8d:
       "Κανένας χαμένος λογαριασμός. Ο χρήστης ζητά πρόσβαση, η οργάνωση εγκρίνει το αίτημα και η πρόσκληση φτάνει με email, με τον σωστό ρόλο ήδη συνδεδεμένο.",
