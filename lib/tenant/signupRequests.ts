@@ -72,8 +72,8 @@ export async function createOrGetPendingSignupRequest(
   };
 
   try {
-    await collection.insertOne({ ...request });
-    return request;
+    const result = await collection.insertOne({ ...request });
+    return { ...request, _id: result.insertedId };
   } catch (error) {
     if (typeof error === 'object' && error !== null && 'code' in error && error.code === 11000) {
       const racedRequest = await collection.findOne({ email: input.email, status: 'pending' });
