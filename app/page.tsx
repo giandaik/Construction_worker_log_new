@@ -133,7 +133,7 @@ const copy = {
       "Auto-sync on reconnect",
     ],
     trustBadge: "Records you can stand behind",
-    trustTitle: "Built for the record, not just the shift",
+    trustTitle: "One record that outlives the shift.",
     trustSub:
       "A signed site log is a legal record. Here is what we do to keep yours trustworthy.",
     trust1t: "Signed, then locked",
@@ -263,7 +263,7 @@ const copy = {
       "Αυτόματος συγχρονισμός μόλις επανέλθει το δίκτυο",
     ],
     trustBadge: "Αρχείο στο οποίο μπορείς να στηριχθείς",
-    trustTitle: "Φτιαγμένο για το αρχείο, όχι μόνο για τη βάρδια",
+    trustTitle: "Ένα αρχείο που μένει μετά τη βάρδια.",
     trustSub:
       "Ένα υπογεγραμμένο δελτίο εργασίας είναι νομικό αρχείο. Να τι κάνουμε για να παραμένει αξιόπιστο.",
     trust1t: "Υπογραφή, μετά κλείδωμα",
