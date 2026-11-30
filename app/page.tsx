@@ -37,20 +37,21 @@ const copy = {
     signIn: "Sign in",
     getStarted: "Request access",
     openDashboard: "Open dashboard",
-    heroBadge: "Built for sites with patchy signal",
-    heroTitle: "Daily site logs, signed and on file.",
+    heroBadge: "For site supervisors and engineers",
+    heroTitle: "The end-of-shift log, signed before you leave the site.",
     heroSub:
-      "Sitely turns end-of-shift reporting into a two-minute job. Photos, weather, crews and materials — captured at the site, synced to the office, even without signal.",
+      "The work done, the crew, the materials, the weather and the photos — logged on the phone at the site, ready for the supervisor's signature.",
     heroCta: "Request access",
     heroSecondary: "See how it works",
+    sampleCta: "Open a signed log — no signup",
     sampleLog: "View a sample log",
-    trust: ["Works offline", "Signed approvals", "PDF reports"],
+    trust: ["Offline capture, auto-sync", "Two signatures, then locked", "One PDF per day"],
     productBadge: "The two-minute end-of-shift log",
     productTitle: "One screen. The whole shift.",
     productSub:
-      "Photos, weather, crew, materials and the work done — captured at the site in a single record, ready to sign.",
+      "Every log holds: site and date, weather and temperature, the work done, crew by trade, equipment by hours, materials with quantity and unit, drawing references, photos, and both signatures.",
     featuresTitle: "Everything the end of shift needs",
-    featuresSub: "One record per day. Complete, verifiable, on file.",
+    featuresSub: "Nine parts on one record. Nothing re-typed in the office.",
     devicesBadge: "One record, every surface",
     devicesTitle: "Phone in the trench. Tablet in the site office.",
     devicesSub:
@@ -73,9 +74,9 @@ const copy = {
       },
     ],
     platformLine: "Native apps for iPhone, iPad and Android · runs in any modern browser",
-    f8t: "Invitation-only access",
+    f8t: "Every person belongs to one organisation",
     f8d:
-      "No stray accounts. People request access, your organisation approves the request, and the invitation arrives by email with the right role already attached.",
+      "No stray accounts: each person joins one organisation with the role you assign. The invitation arrives by email, role already attached.",
     f9t: "Organisations & roles",
     f9d:
       "Each organisation keeps its own sites, logs and people. Workers, supervisors and admins see only what their role allows.",
@@ -84,13 +85,13 @@ const copy = {
       "Log from the trench, not the trailer. Worklogs and photos queue on the device and sync automatically when signal returns.",
     f2t: "Photo proof",
     f2d:
-      "Site photos resized on-device and stored securely — every claim backed by a picture.",
+      "Photos are resized on the phone before upload, then stored with the log — the record keeps the picture, not just a note that one was taken.",
     f3t: "Signed approvals",
     f3d:
       "Workers submit, supervisors sign. Statuses — pending, signed, complete — visible at a glance.",
     f4t: "Site context",
     f4d:
-      "Weather, temperature and geolocation on every log. The record tells the full story.",
+      "Weather and temperature on every log, with the site's address and coordinates read from the project record.",
     f5t: "Structured crews & materials",
     f5d:
       "Personnel by role, equipment by the hour, materials with quantities — no free-text chaos.",
@@ -123,9 +124,9 @@ const copy = {
     r3t: "Admin / office",
     r3d:
       "Projects, users, drawings and the full history — one source of truth for the office.",
-    offlineTitle: "Dead zones are where the job gets done.",
+    offlineTitle: "The file closes the same day.",
     offlineBody:
-      "Basements, trenches, unfinished high-rises — the places you work rarely have signal. Sitely was built for them: logs and photos queue on-device and sync automatically when you're back online. Nothing is lost, nothing gets rewritten from memory in the office.",
+      "The log is finished before the van leaves. Where signal is thin — basements, trenches, unfinished floors — the log and its photos stay on the phone and sync at the next signal, so the record reaches the office complete, not rebuilt from memory.",
     offlineList: [
       "Pending logs survive shutdowns",
       "Photos queue with the log",
@@ -166,20 +167,21 @@ const copy = {
     signIn: "Είσοδος",
     getStarted: "Ζητήστε πρόσβαση",
     openDashboard: "Άνοιγμα πίνακα",
-    heroBadge: "Φτιαγμένο για εργοτάξια χωρίς σήμα",
-    heroTitle: "Ημερήσια δελτία εργασιών, υπογεγραμμένα και καταχωρημένα.",
+    heroBadge: "Για επιβλέποντες και μηχανικούς εργοταξίου",
+    heroTitle: "Το δελτίο βάρδιας, υπογραμμένο πριν φύγεις από το εργοτάξιο.",
     heroSub:
-      "Το Sitely κάνει την αναφορά τέλους βάρδιας δουλειά δύο λεπτών. Φωτογραφίες, καιρός, συνεργεία και υλικά — καταγράφονται στο εργοτάξιο, συγχρονίζονται στο γραφείο, ακόμα και χωρίς σήμα.",
+      "Οι εργασίες, το συνεργείο, τα υλικά, ο καιρός και οι φωτογραφίες — καταγράφονται στο τηλέφωνο, στο εργοτάξιο, έτοιμα για την υπογραφή του επιβλέποντα.",
     heroCta: "Ζητήστε πρόσβαση",
     heroSecondary: "Πώς λειτουργεί",
+    sampleCta: "Δες ένα δελτίο — χωρίς εγγραφή",
     sampleLog: "Δείτε ένα δείγμα δελτίου",
-    trust: ["Χωρίς σύνδεση", "Υπογεγραμμένες εγκρίσεις", "Αναφορές PDF"],
+    trust: ["Καταγραφή χωρίς σήμα, αυτόματος συγχρονισμός", "Δύο υπογραφές, μετά κλείδωμα", "Ένα PDF την ημέρα"],
     productBadge: "Το δελτίο τέλους βάρδιας σε δύο λεπτά",
     productTitle: "Μία οθόνη. Όλη η βάρδια.",
     productSub:
-      "Φωτογραφίες, καιρός, συνεργείο, υλικά και εργασίες — καταγράφονται επιτόπου σε ένα ενιαίο δελτίο, έτοιμο για υπογραφή.",
+      "Κάθε δελτίο περιέχει: έργο και ημερομηνία, καιρό και θερμοκρασία, τις εργασίες, συνεργείο ανά ειδικότητα, εξοπλισμό ανά ώρα, υλικά με ποσότητα και μονάδα, αναφορές σχεδίων, φωτογραφίες και τις δύο υπογραφές.",
     featuresTitle: "Ό,τι χρειάζεται το τέλος της βάρδιας",
-    featuresSub: "Ένα δελτίο την ημέρα. Πλήρες, ελέγξιμο, αρχειοθετημένο.",
+    featuresSub: "Εννέα μέρη σε ένα δελτίο. Τίποτα δεν ξαναγράφεται στο γραφείο.",
     devicesBadge: "Ένα αρχείο, παντού",
     devicesTitle: "Τηλέφωνο στην τάφρο. Tablet στο γραφείο του έργου.",
     devicesSub:
@@ -202,9 +204,9 @@ const copy = {
       },
     ],
     platformLine: "Native εφαρμογές για iPhone, iPad και Android · τρέχει σε κάθε σύγχρονο browser",
-    f8t: "Πρόσβαση μόνο με πρόσκληση",
+    f8t: "Κάθε πρόσωπο ανήκει σε μία οργάνωση",
     f8d:
-      "Κανένας χαμένος λογαριασμός. Ο χρήστης ζητά πρόσβαση, η οργάνωση εγκρίνει το αίτημα και η πρόσκληση φτάνει με email, με τον σωστό ρόλο ήδη συνδεδεμένο.",
+      "Κανένας ασύνδετος λογαριασμός: κάθε πρόσωπο μπαίνει σε μία οργάνωση με τον ρόλο που ορίζεις. Η πρόσκληση φτάνει με email και ο ρόλος είναι ήδη συνδεδεμένος.",
     f9t: "Οργανώσεις & ρόλοι",
     f9d:
       "Κάθε οργάνωση κρατά δικά της έργα, δελτία και ανθρώπους. Εργαζόμενοι, επιβλέποντες και διαχειριστές βλέπουν μόνο ό,τι επιτρέπει ο ρόλος τους.",
@@ -213,13 +215,13 @@ const copy = {
       "Καταγραφή από το εργοτάξιο, όχι από το κοντέινερ. Τα δελτία και οι φωτογραφίες μένουν σε ουρά στη συσκευή και συγχρονίζονται αυτόματα μόλις επιστρέψει το σήμα.",
     f2t: "Φωτογραφική τεκμηρίωση",
     f2d:
-      "Φωτογραφίες έργου συμπιεσμένες στη συσκευή και αποθηκευμένες με ασφάλεια — κάθε αναφορά συνοδεύεται από εικόνα.",
+      "Οι φωτογραφίες συμπιέζονται στο τηλέφωνο πριν ανέβουν και αποθηκεύονται μαζί με το δελτίο — το αρχείο κρατά την εικόνα, όχι μόνο μια σημείωση ότι τραβήχτηκε.",
     f3t: "Υπογεγραμμένη έγκριση",
     f3d:
       "Οι εργαζόμενοι υποβάλλουν, οι επιβλέποντες υπογράφουν. Καταστάσεις — σε εκκρεμότητα, υπογεγραμμένο, ολοκληρωμένο — με μια ματιά.",
     f4t: "Πλαίσιο εργοταξίου",
     f4d:
-      "Καιρός, θερμοκρασία και γεωτοποθεσία σε κάθε δελτίο. Το αρχείο λέει όλη την ιστορία.",
+      "Καιρός και θερμοκρασία σε κάθε δελτίο, με τη διεύθυνση και τις συντεταγμένες του έργου από το αρχείο του έργου.",
     f5t: "Δομημένα συνεργεία & υλικά",
     f5d:
       "Προσωπικό ανά ειδικότητα, εξοπλισμός ανά ώρα, υλικά με ποσότητες — χωρίς χάος ελεύθερου κειμένου.",
@@ -252,9 +254,9 @@ const copy = {
     r3t: "Διαχειριστής / γραφείο",
     r3d:
       "Έργα, χρήστες, σχέδια και πλήρες ιστορικό — μία πηγή αλήθειας για το γραφείο.",
-    offlineTitle: "Οι νεκρές ζώνες είναι εκεί που γίνεται η δουλειά.",
+    offlineTitle: "Ο φάκελος κλείνει την ίδια μέρα.",
     offlineBody:
-      "Υπόγεια, τάφροι, ημιτελείς πολυκατοικίες — εκεί που δουλεύεις σπάνια υπάρχει σήμα. Το Sitely φτιάχτηκε γι' αυτά: τα δελτία και οι φωτογραφίες μένουν σε ουρά στη συσκευή και συγχρονίζονται αυτόματα μόλις βρεις δίκτυο. Τίποτα δεν χάνεται, τίποτα δεν ξαναγράφεται από μνήμης στο γραφείο.",
+      "Το δελτίο τελειώνει πριν φύγει το βαν. Εκεί που το σήμα είναι αδύναμο — υπόγεια, τάφροι, ημιτελείς όροφοι — το δελτίο και οι φωτογραφίες μένουν στο τηλέφωνο και συγχρονίζονται με το επόμενο σήμα, ώστε ο φάκελος να φτάσει στο γραφείο πλήρης, όχι ξαναγραμμένος από μνήμης.",
     offlineList: [
       "Τα εκκρεμή δελτία επιβιώνουν ακόμα και με κλείσιμο εφαρμογής",
       "Οι φωτογραφίες συνοδεύουν το δελτίο στην ουρά",
@@ -459,14 +461,22 @@ export default function LandingPage() {
             <p className="mt-5 max-w-lg text-lg font-medium text-foreground">{t.heroSub}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" asChild>
-                <Link href={authed ? "/app" : "/signup"}>
-                  {authed ? t.openDashboard : t.heroCta}
+                <Link href={authed ? "/app" : "/sample-log"}>
+                  {authed ? t.openDashboard : t.sampleCta}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#how">{t.heroSecondary}</a>
-              </Button>
+              {!authed && (
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="/signup">{t.heroCta}</Link>
+                </Button>
+              )}
+              <a
+                href="#how"
+                className="text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+              >
+                {t.heroSecondary}
+              </a>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
               {t.trust.map((item) => (
@@ -476,13 +486,6 @@ export default function LandingPage() {
                 </li>
               ))}
             </ul>
-            <Link
-              href="/sample-log"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              <FileDown className="h-4 w-4" aria-hidden />
-              {t.sampleLog}
-            </Link>
           </div>
         </div>
         <div className="hazard-stripe absolute inset-x-0 bottom-0 h-1.5" />
