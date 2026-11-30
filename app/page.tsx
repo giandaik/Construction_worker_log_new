@@ -332,9 +332,9 @@ export default function LandingPage() {
   ]
 
   const deviceScreens = [
-    { icon: Smartphone, img: "/screenshots/v2/phone.png", ...t.devices[0] },
-    { icon: Tablet, img: "/screenshots/v2/tablet.png", ...t.devices[1] },
-    { icon: Monitor, img: "/screenshots/v2/desktop.png", ...t.devices[2] },
+    { icon: Smartphone, img: "/screenshots/v2/phone.png", width: 785, height: 1700, ...t.devices[0] },
+    { icon: Tablet, img: "/screenshots/v2/tablet.png", width: 1600, height: 1112, ...t.devices[1] },
+    { icon: Monitor, img: "/screenshots/v2/desktop.png", width: 1800, height: 1125, ...t.devices[2] },
   ]
 
   const steps = [
@@ -543,9 +543,19 @@ export default function LandingPage() {
             <p className="mt-4 text-lg text-muted-foreground">{t.devicesSub}</p>
           </div>
 
-          <div className="mt-12 grid items-start gap-10 md:grid-cols-3 md:gap-6">
-            {deviceScreens.map(({ icon: Icon, name, title, desc, img }) => (
-              <figure key={name} className="flex flex-col">
+          <div className="mt-12 grid items-start gap-10 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)] md:gap-8">
+            {deviceScreens.map(({ icon: Icon, name, title, desc, img, width, height }, i) => (
+              <figure
+                key={name}
+                className={[
+                  "flex flex-col",
+                  i === 0
+                    ? "w-full max-w-[540px] md:col-start-1 md:row-span-2 md:row-start-1 md:self-center"
+                    : i === 1
+                      ? "md:col-start-2 md:row-start-1"
+                      : "md:col-start-2 md:row-start-2",
+                ].join(" ")}
+              >
                 <div className="overflow-hidden rounded-lg border border-border/70 bg-background shadow-lg">
                   <div className="flex items-center gap-2 border-b border-border/60 bg-card px-3 py-2">
                     <Icon className="h-4 w-4 text-primary" aria-hidden />
@@ -557,8 +567,10 @@ export default function LandingPage() {
                   <img
                     src={img}
                     alt={`Sitely on ${name}: ${title}`}
+                    width={width}
+                    height={height}
                     loading="lazy"
-                    className="block h-[340px] w-full object-cover object-top sm:h-[380px]"
+                    className="block h-auto w-full"
                   />
                 </div>
                 <figcaption className="mt-4">
