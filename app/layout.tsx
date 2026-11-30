@@ -21,8 +21,9 @@ const fontDisplay = Fira_Sans_Condensed({
 })
 
 export const metadata = {
-  title: 'Construction Log',
-  description: 'Track and manage construction projects and daily work logs',
+  title: 'Sitely — Daily site logs, signed and on file',
+  description:
+    'Sitely replaces the end-of-shift paper log with a two-minute record: photos, crew, materials, weather and signatures. Works offline on a phone, a tablet or in the browser.',
 }
 
 /**

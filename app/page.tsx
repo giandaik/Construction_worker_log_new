@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   ArrowRight,
+  Building2,
   Camera,
   ClipboardCheck,
   CloudSun,
@@ -15,10 +16,12 @@ import {
   Lock,
   Mail,
   MapPin,
+  Monitor,
   ShieldCheck,
-  Signature,
   Smartphone,
+  Tablet,
   Timer,
+  UserPlus,
   Users,
   WifiOff,
 } from "lucide-react"
@@ -30,15 +33,15 @@ type Lang = "en" | "el"
 const copy = {
   en: {
     brand: "Sitely — Construction Log",
-    nav: { features: "Features", how: "How it works", roles: "Roles", trust: "Trust" },
+    nav: { features: "Features", devices: "Devices", how: "How it works", trust: "Trust" },
     signIn: "Sign in",
-    getStarted: "Get started",
+    getStarted: "Request access",
     openDashboard: "Open dashboard",
     heroBadge: "Built for sites with patchy signal",
     heroTitle: "Daily site logs, signed and on file.",
     heroSub:
       "Sitely turns end-of-shift reporting into a two-minute job. Photos, weather, crews and materials — captured at the site, synced to the office, even without signal.",
-    heroCta: "Start free",
+    heroCta: "Request access",
     heroSecondary: "See how it works",
     sampleLog: "View a sample log",
     trust: ["Works offline", "Signed approvals", "PDF reports"],
@@ -48,6 +51,34 @@ const copy = {
       "Photos, weather, crew, materials and the work done — captured at the site in a single record, ready to sign.",
     featuresTitle: "Everything the end of shift needs",
     featuresSub: "One record per day. Complete, verifiable, on file.",
+    devicesBadge: "One record, every surface",
+    devicesTitle: "Phone in the trench. Tablet in the site office.",
+    devicesSub:
+      "Same account, same logs. Start a shift on a phone, review and sign on a tablet, export from a laptop — nothing synced by hand.",
+    devices: [
+      {
+        name: "iPhone",
+        title: "The two-minute log",
+        desc: "Big targets, high contrast, works offline. The shift goes in before the walk back to the van.",
+      },
+      {
+        name: "iPad",
+        title: "The week on one screen",
+        desc: "Read every open log side by side, check what is waiting and sign on the glass.",
+      },
+      {
+        name: "Desktop",
+        title: "The office view",
+        desc: "Projects, people, exports and the full history — for the desk that keeps the file.",
+      },
+    ],
+    platformLine: "Native builds for iPhone and iPad · Android build in test · runs in any modern browser",
+    f8t: "Invitation-only access",
+    f8d:
+      "No stray accounts. People request access, your organisation approves the request, and the invitation arrives by email with the right role already attached.",
+    f9t: "Organisations & roles",
+    f9d:
+      "Each organisation keeps its own sites, logs and people. Workers, supervisors and admins see only what their role allows.",
     f1t: "Offline-first",
     f1d:
       "Log from the trench, not the trailer. Worklogs and photos queue on the device and sync automatically when signal returns.",
@@ -73,15 +104,15 @@ const copy = {
     s1t: "Log it at the site",
     s1d:
       "Two minutes at the end of shift: what was done, who was there, photos, weather.",
-    s1img: "/screenshots/13-new-log.jpg",
+    s1img: "/screenshots/v2/phone.png",
     s2t: "It syncs itself",
     s2d:
       "No signal? No problem. Logs queue offline and sync the moment you're back online.",
-    s2img: "/screenshots/10-dashboard.jpg",
+    s2img: "/screenshots/v2/tablet.png",
     s3t: "Signed and filed",
     s3d:
       "The supervisor reviews and signs. The report is on file — exportable, traceable.",
-    s3img: "/screenshots/14-signatures.jpg",
+    s3img: "/screenshots/14-signatures.png",
     rolesTitle: "Built for every hand on site",
     r1t: "Worker",
     r1d:
@@ -120,25 +151,26 @@ const copy = {
     stats1v: "~2 min",
     stats1l: "per end-of-shift log",
     stats2v: "3",
-    stats2l: "platforms — iOS, Android, web",
+    stats2l: "roles — worker, supervisor, admin",
     stats3v: "24/7",
     stats3l: "offline capture, auto-sync",
     ctaTitle: "Give your end-of-shift back.",
-    ctaSub: "Start free in two minutes. No credit card. Works on any phone.",
+    ctaSub:
+      "Sitely is set up per organisation. Request access, get your invitation, and log the first shift the same day.",
     footerTagline: "Daily site records — signed, synced, on file.",
     footerRights: "Sitely — Construction Log.",
   },
   el: {
     brand: "Sitely — Ημερολόγιο Εργοταξίου",
-    nav: { features: "Δυνατότητες", how: "Πώς λειτουργεί", roles: "Ρόλοι", trust: "Αξιοπιστία" },
+    nav: { features: "Δυνατότητες", devices: "Συσκευές", how: "Πώς λειτουργεί", trust: "Αξιοπιστία" },
     signIn: "Είσοδος",
-    getStarted: "Ξεκινήστε",
+    getStarted: "Ζητήστε πρόσβαση",
     openDashboard: "Άνοιγμα πίνακα",
     heroBadge: "Φτιαγμένο για εργοτάξια χωρίς σήμα",
     heroTitle: "Ημερήσια δελτία εργασιών, υπογεγραμμένα και καταχωρημένα.",
     heroSub:
       "Το Sitely κάνει την αναφορά τέλους βάρδιας δουλειά δύο λεπτών. Φωτογραφίες, καιρός, συνεργεία και υλικά — καταγράφονται στο εργοτάξιο, συγχρονίζονται στο γραφείο, ακόμα και χωρίς σήμα.",
-    heroCta: "Δωρεάν εκκίνηση",
+    heroCta: "Ζητήστε πρόσβαση",
     heroSecondary: "Πώς λειτουργεί",
     sampleLog: "Δείτε ένα δείγμα δελτίου",
     trust: ["Χωρίς σύνδεση", "Υπογεγραμμένες εγκρίσεις", "Αναφορές PDF"],
@@ -148,6 +180,34 @@ const copy = {
       "Φωτογραφίες, καιρός, συνεργείο, υλικά και εργασίες — καταγράφονται επιτόπου σε ένα ενιαίο δελτίο, έτοιμο για υπογραφή.",
     featuresTitle: "Ό,τι χρειάζεται το τέλος της βάρδιας",
     featuresSub: "Ένα δελτίο την ημέρα. Πλήρες, ελέγξιμο, αρχειοθετημένο.",
+    devicesBadge: "Ένα αρχείο, παντού",
+    devicesTitle: "Τηλέφωνο στην τάφρο. Tablet στο γραφείο του έργου.",
+    devicesSub:
+      "Ίδιος λογαριασμός, ίδια δελτία. Ξεκινάς τη βάρδια στο τηλέφωνο, ελέγχεις και υπογράφεις στο tablet, εξάγεις από το laptop — χωρίς χειροκίνητο συγχρονισμό.",
+    devices: [
+      {
+        name: "iPhone",
+        title: "Το δελτίο των δύο λεπτών",
+        desc: "Μεγάλοι στόχοι, υψηλή αντίθεση, λειτουργεί χωρίς σήμα. Η βάρδια μπαίνει πριν φτάσεις στο βαν.",
+      },
+      {
+        name: "iPad",
+        title: "Η εβδομάδα σε μία οθόνη",
+        desc: "Όλα τα ανοιχτά δελτία δίπλα-δίπλα — έλεγχος τι εκκρεμεί και υπογραφή στην οθόνη.",
+      },
+      {
+        name: "Υπολογιστής",
+        title: "Η όψη του γραφείου",
+        desc: "Έργα, άνθρωποι, εξαγωγές και πλήρες ιστορικό — για το γραφείο που κρατά τον φάκελο.",
+      },
+    ],
+    platformLine: "Native εφαρμογές για iPhone και iPad · Android σε δοκιμή · τρέχει σε κάθε σύγχρονο browser",
+    f8t: "Πρόσβαση μόνο με πρόσκληση",
+    f8d:
+      "Κανένας χαμένος λογαριασμός. Ο χρήστης ζητά πρόσβαση, η οργάνωση εγκρίνει το αίτημα και η πρόσκληση φτάνει με email, με τον σωστό ρόλο ήδη συνδεδεμένο.",
+    f9t: "Οργανώσεις & ρόλοι",
+    f9d:
+      "Κάθε οργάνωση κρατά δικά της έργα, δελτία και ανθρώπους. Εργαζόμενοι, επιβλέποντες και διαχειριστές βλέπουν μόνο ό,τι επιτρέπει ο ρόλος τους.",
     f1t: "Λειτουργία χωρίς σύνδεση",
     f1d:
       "Καταγραφή από το εργοτάξιο, όχι από το κοντέινερ. Τα δελτία και οι φωτογραφίες μένουν σε ουρά στη συσκευή και συγχρονίζονται αυτόματα μόλις επιστρέψει το σήμα.",
@@ -173,15 +233,15 @@ const copy = {
     s1t: "Το καταγράφεις στο εργοτάξιο",
     s1d:
       "Δύο λεπτά στο τέλος της βάρδιας: τι έγινε, ποιοι ήταν εκεί, φωτογραφίες, καιρός.",
-    s1img: "/screenshots/13-new-log.jpg",
+    s1img: "/screenshots/v2/phone.png",
     s2t: "Συγχρονίζεται μόνο του",
     s2d:
       "Χωρίς σήμα; Κανένα πρόβλημα. Τα δελτία περιμένουν σε ουρά και συγχρονίζονται μόλις βρεις δίκτυο.",
-    s2img: "/screenshots/10-dashboard.jpg",
+    s2img: "/screenshots/v2/tablet.png",
     s3t: "Υπογραφή και αρχειοθέτηση",
     s3d:
       "Ο επιβλέπων ελέγχει και υπογράφει. Το δελτίο μένει αρχειοθετημένο — εξαγώγιμο, ιχνηλάσιμο.",
-    s3img: "/screenshots/14-signatures.jpg",
+    s3img: "/screenshots/14-signatures.png",
     rolesTitle: "Φτιαγμένο για κάθε χέρι στο εργοτάξιο",
     r1t: "Εργαζόμενος",
     r1d:
@@ -220,11 +280,12 @@ const copy = {
     stats1v: "~2 λεπτά",
     stats1l: "ανά δελτίο τέλους βάρδιας",
     stats2v: "3",
-    stats2l: "πλατφόρμες — iOS, Android, web",
+    stats2l: "ρόλοι — εργαζόμενος, επιβλέπων, διαχειριστής",
     stats3v: "24/7",
     stats3l: "καταγραφή χωρίς σύνδεση, αυτόματος συγχρονισμός",
     ctaTitle: "Πάρε πίσω το τέλος της βάρδιας σου.",
-    ctaSub: "Ξεκινήστε δωρεάν σε δύο λεπτά. Χωρίς πιστωτική κάρτα. Δουλεύει σε κάθε κινητό.",
+    ctaSub:
+      "Το Sitely στήνεται ανά οργάνωση. Ζητήστε πρόσβαση, λάβετε την πρόσκληση και καταγράψτε την πρώτη βάρδια την ίδια μέρα.",
     footerTagline: "Ημερήσια αρχεία έργου — υπογεγραμμένα, συγχρονισμένα, καταχωρημένα.",
     footerRights: "Sitely — Ημερολόγιο Εργοταξίου.",
   },
@@ -265,7 +326,15 @@ export default function LandingPage() {
     { icon: CloudSun, title: t.f4t, desc: t.f4d },
     { icon: Users, title: t.f5t, desc: t.f5d },
     { icon: FileDown, title: t.f6t, desc: t.f6d },
-    { icon: Mail, title: t.f7t, desc: t.f7d, isNew: true },
+    { icon: Mail, title: t.f7t, desc: t.f7d },
+    { icon: UserPlus, title: t.f8t, desc: t.f8d, isNew: true },
+    { icon: Building2, title: t.f9t, desc: t.f9d },
+  ]
+
+  const deviceScreens = [
+    { icon: Smartphone, img: "/screenshots/v2/phone.png", ...t.devices[0] },
+    { icon: Tablet, img: "/screenshots/v2/tablet.png", ...t.devices[1] },
+    { icon: Monitor, img: "/screenshots/v2/desktop.png", ...t.devices[2] },
   ]
 
   const steps = [
@@ -279,22 +348,16 @@ export default function LandingPage() {
       icon: HardHat,
       title: t.r1t,
       desc: t.r1d,
-      img: "/screenshots/13-new-log.png",
-      imgAlt: "Worker view: the two-minute end-of-shift log",
     },
     {
       icon: ShieldCheck,
       title: t.r2t,
       desc: t.r2d,
-      img: "/screenshots/10-dashboard.png",
-      imgAlt: "Supervisor view: what needs action, who has signed",
     },
     {
       icon: MapPin,
       title: t.r3t,
       desc: t.r3d,
-      img: "/screenshots/11-worklogs.png",
-      imgAlt: "Office view: the full worklog history with filters",
     },
   ]
 
@@ -322,8 +385,8 @@ export default function LandingPage() {
             {(
               [
                 ["#features", t.nav.features],
+                ["#devices", t.nav.devices],
                 ["#how", t.nav.how],
-                ["#roles", t.nav.roles],
                 ["#trust", t.nav.trust],
               ] as const
             ).map(([href, label]) => (
@@ -446,75 +509,70 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Phone mockup */}
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute -inset-6 rounded-full bg-primary/10 blur-3xl" aria-hidden />
-            <div className="relative rounded-[2.2rem] border border-border bg-card p-2.5 shadow-2xl">
-              <div className="overflow-hidden rounded-[1.7rem] border border-border bg-background">
-                {/* Status bar */}
-                <div className="flex items-center justify-between px-5 pt-3 text-[10px] font-semibold text-muted-foreground">
-                  <span>09:41</span>
-                  <span className="h-4 w-20 rounded-full bg-foreground/10" aria-hidden />
-                  <span>100%</span>
-                </div>
-                {/* App header */}
-                <div className="flex items-center justify-between px-5 pt-4">
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-                      Site: Athens N — Block A
-                    </p>
-                    <p className="font-display text-lg font-bold uppercase leading-tight">
-                      New work log
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-success/30 bg-success/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-success">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" aria-hidden />
-                    Synced
-                  </span>
-                </div>
-                {/* Photo slot */}
-                <div className="mx-5 mt-4 flex h-28 items-center justify-center rounded-lg border border-dashed border-primary/50 bg-primary/5">
-                  <Camera className="h-7 w-7 text-primary" aria-hidden />
-                </div>
-                {/* Description */}
-                <div className="space-y-2 px-5 pt-4">
-                  <div className="h-2 w-full rounded bg-foreground/10" aria-hidden />
-                  <div className="h-2 w-3/4 rounded bg-foreground/10" aria-hidden />
-                </div>
-                {/* Weather + crew row */}
-                <div className="grid grid-cols-3 gap-2 px-5 pt-4">
-                  {[
-                    { icon: CloudSun, label: "23°" },
-                    { icon: Users, label: "4 crew" },
-                    { icon: MapPin, label: "Pinned" },
-                  ].map(({ icon: Icon, label }) => (
-                    <div
-                      key={label}
-                      className="flex items-center justify-center gap-1.5 rounded-md border bg-muted/50 py-2 text-[11px] font-medium"
-                    >
-                      <Icon className="h-3.5 w-3.5 text-primary" aria-hidden />
-                      {label}
-                    </div>
-                  ))}
-                </div>
-                {/* CTA */}
-                <div className="p-5">
-                  <div className="flex h-11 items-center justify-center gap-2 rounded-md bg-primary font-display text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-sm">
-                    Start log
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </div>
-                </div>
+          {/* The app itself, on a phone */}
+          <div className="relative mx-auto w-full max-w-[280px]">
+            <div className="absolute -inset-8 rounded-full bg-primary/10 blur-3xl" aria-hidden />
+            <div className="relative rounded-[2.6rem] border-[10px] border-foreground/85 bg-foreground shadow-2xl">
+              <div className="overflow-hidden rounded-[2rem] bg-background">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/screenshots/v2/phone.png"
+                  alt="Sitely on a phone: choosing the site at the start of the end-of-shift log"
+                  width={785}
+                  height={1700}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
               </div>
             </div>
-            {/* Floating status card */}
-            <div className="absolute -left-10 -bottom-6 hidden rounded-md border bg-card p-3 shadow-lg sm:block">
-              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
-                End of shift
-              </p>
-              <p className="mt-1 font-display text-sm font-bold">Log filed · 1 min</p>
-            </div>
           </div>
+        </div>
+      </section>
+
+      {/* Devices — one record, three sizes */}
+      <section id="devices" className="border-y border-border bg-muted/40">
+        <div className="container scroll-mt-24 px-4 py-16 md:py-24">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-foreground">
+              <Smartphone className="h-3.5 w-3.5" aria-hidden />
+              {t.devicesBadge}
+            </p>
+            <h2 className="mt-5 font-display text-3xl font-bold uppercase leading-tight tracking-wide sm:text-4xl">
+              {t.devicesTitle}
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">{t.devicesSub}</p>
+          </div>
+
+          <div className="mt-12 grid items-start gap-10 md:grid-cols-3 md:gap-6">
+            {deviceScreens.map(({ icon: Icon, name, title, desc, img }) => (
+              <figure key={name} className="flex flex-col">
+                <div className="overflow-hidden rounded-lg border border-border/70 bg-background shadow-lg">
+                  <div className="flex items-center gap-2 border-b border-border/60 bg-card px-3 py-2">
+                    <Icon className="h-4 w-4 text-primary" aria-hidden />
+                    <span className="font-display text-[11px] font-bold uppercase tracking-widest">
+                      {name}
+                    </span>
+                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={img}
+                    alt={`Sitely on ${name}: ${title}`}
+                    loading="lazy"
+                    className="block h-[340px] w-full object-cover object-top sm:h-[380px]"
+                  />
+                </div>
+                <figcaption className="mt-4">
+                  <h3 className="font-display text-lg font-semibold uppercase tracking-wide">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <p className="mt-10 flex items-start gap-2 text-sm text-muted-foreground">
+            <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+            {t.platformLine}
+          </p>
         </div>
       </section>
 
@@ -596,7 +654,7 @@ export default function LandingPage() {
           {t.rolesTitle}
         </h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {roles.map(({ icon: Icon, title, desc, img, imgAlt }) => (
+          {roles.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
               className="rounded-md border-t-4 border-t-primary bg-card p-6 shadow-sm"
@@ -606,15 +664,6 @@ export default function LandingPage() {
                 {title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-              <div className="mt-4 overflow-hidden rounded-md border border-border/60 bg-muted/40">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={img}
-                  alt={imgAlt}
-                  loading="lazy"
-                  className="h-auto w-full object-cover"
-                />
-              </div>
             </div>
           ))}
         </div>
