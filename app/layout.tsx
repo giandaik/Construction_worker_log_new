@@ -21,9 +21,9 @@ const fontDisplay = Fira_Sans_Condensed({
 })
 
 export const metadata = {
-  title: 'Sitely — Daily site logs, signed and on file',
+  title: 'Sitely — End-of-shift log, signed on site',
   description:
-    'Sitely replaces the end-of-shift paper log with a two-minute record: photos, crew, materials, weather and signatures. Works offline on a phone, a tablet or in the browser.',
+    'One record per day: the work done, crew by trade, equipment hours, materials with quantity and unit, drawing references, photos, weather and both signatures. Logged on the phone at the site, synced to the office, works offline.',
 }
 
 /**
