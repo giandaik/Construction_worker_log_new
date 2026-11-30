@@ -11,7 +11,6 @@ import { RepositoryFactory } from '@/lib/repositories';
 import {
   buildTenantInvitationUrl,
   createInvitationToken,
-  hasPendingTenantInvitation,
   hashInvitationToken,
   removeTenantInvitation,
   saveTenantInvitation,
@@ -107,13 +106,9 @@ export async function POST(
       }
     }
 
-    if (await hasPendingTenantInvitation(claim.request.email, tenantId)) {
-      throw new SignupRequestActionError(
-        'An invitation is already pending for this email and organisation.',
-        409,
-      );
-    }
-
+    // A pending invitation is refreshed instead of refused: an approval can
+    // fail after the email went out (status update, timeout), and the operator
+    // must be able to retry. Storing a new token retires the previous link.
     const tenantRole: TenantRole = parsed.data.tenantRole;
     const token = createInvitationToken();
     invitationToken = token;
@@ -124,14 +119,17 @@ export async function POST(
       tenantId: new ObjectId(tenantId),
       tenantRole,
       invitedBy: actorId,
+      firstName: claim.request.firstName,
+      lastName: claim.request.lastName,
       createdAt: new Date(),
       expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
       status: 'pending' as const,
     };
 
-    await saveTenantInvitation(invitation);
+    const { reissued } = await saveTenantInvitation(invitation);
     const emailSent = await sendTenantInvitationEmail({
       email: claim.request.email,
+      firstName: claim.request.firstName,
       tenantName: tenant.name,
       inviterName: actor.name,
       tenantRole,
@@ -164,7 +162,12 @@ export async function POST(
     }
 
     keepClaim = true;
-    return NextResponse.json({ message: 'Request approved and invitation sent' });
+    return NextResponse.json({
+      message: reissued
+        ? 'Request approved. The previous invitation link is no longer valid; a new invitation was emailed.'
+        : 'Request approved and invitation sent',
+      reissued,
+    });
   } catch (error) {
     if (invitationToken && !invitationDelivered) {
       try {

@@ -10,6 +10,7 @@ import { consumeRateLimit, getClientIp } from "@/lib/rateLimit";
 import {
   acceptTenantInvitation,
   findPendingInvitation,
+  findPendingInvitationProfile,
   getLegacyUserRole,
   TenantInvitationError,
 } from "@/lib/tenant/invitations";
@@ -23,12 +24,61 @@ const SIGNUP_RATE_LIMIT = {
   windowMs: 60 * 60 * 1000,
 };
 
-const signupSchema = z.object({
-  name: z.string().trim().min(1, 'Name is required'),
-  email: z.string().trim().toLowerCase().max(254).email('Valid email is required'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
-  inviteToken: z.string().regex(/^[a-f0-9]{64}$/, 'A valid organisation invitation is required'),
-});
+const namePart = z
+  .string()
+  .trim()
+  .max(80, 'Name must be at most 80 characters')
+  .refine((value) => !/[\r\n]/.test(value), 'Name must be on one line');
+
+const signupSchema = z
+  .object({
+    firstName: namePart.optional(),
+    lastName: namePart.optional(),
+    // Legacy single-field name, kept for clients built before the split form.
+    name: z.string().trim().min(1, 'Name is required').max(160).optional(),
+    email: z.string().trim().toLowerCase().max(254).email('Valid email is required'),
+    password: z.string().min(8, 'Password must be at least 8 characters'),
+    inviteToken: z.string().regex(/^[a-f0-9]{64}$/, 'A valid organisation invitation is required'),
+  })
+  .superRefine((data, ctx) => {
+    const hasFirstName = Boolean(data.firstName?.trim());
+    const hasLastName = Boolean(data.lastName?.trim());
+    if (!hasFirstName && !hasLastName && !data.name) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['firstName'], message: 'Your name is required' });
+    }
+    if (hasFirstName !== hasLastName) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: [hasFirstName ? 'lastName' : 'firstName'],
+        message: 'Enter both your first and last name',
+      });
+    }
+  });
+
+/**
+ * Prefills the invite form with the name captured in the access request. The
+ * token is the only credential: no email, tenant or role is returned.
+ */
+export async function GET(request: Request) {
+  try {
+    const token = new URL(request.url).searchParams.get('invite')?.trim() ?? '';
+    if (!/^[a-f0-9]{64}$/.test(token)) {
+      return NextResponse.json({ error: 'A valid invitation is required' }, { status: 400 });
+    }
+
+    const profile = await findPendingInvitationProfile(token);
+    if (!profile) {
+      return NextResponse.json(
+        { error: 'This invitation is invalid, expired, or already used.' },
+        { status: 404 },
+      );
+    }
+
+    return NextResponse.json(profile);
+  } catch (error) {
+    return ApiError.handle(error);
+  }
+}
 
 export async function POST(request: Request) {
   try {
@@ -53,7 +103,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const { name, email, password, inviteToken } = parsed.data;
+    const { email, password, inviteToken } = parsed.data;
+    const name = [parsed.data.firstName, parsed.data.lastName]
+      .map((part) => part?.trim())
+      .filter((part): part is string => Boolean(part))
+      .join(' ') || parsed.data.name!;
     const invitation = await findPendingInvitation(inviteToken, email);
     if (!invitation) {
       return ApiError.badRequest('This invitation is invalid, expired, or was sent to a different email address.');

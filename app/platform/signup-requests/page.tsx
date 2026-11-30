@@ -31,6 +31,7 @@ export default function SignupRequestsPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [busyRequestId, setBusyRequestId] = useState<string | null>(null);
   const [tenantIds, setTenantIds] = useState<Record<string, string>>({});
   const [tenantRoles, setTenantRoles] = useState<Record<string, TenantRole>>({});
@@ -63,6 +64,7 @@ export default function SignupRequestsPage() {
 
   async function decide(requestItem: SignupRequest, action: 'approve' | 'reject') {
     setActionError(null);
+    setNotice(null);
     if (action === 'approve' && !tenantIds[requestItem.id]) {
       setActionError('Choose an active organisation before approving this request.');
       return;
@@ -88,6 +90,9 @@ export default function SignupRequestsPage() {
       if (action === 'reject' && data.notificationSent === false) {
         setActionError('The request was rejected, but the applicant could not be notified by email.');
       }
+      if (data.reissued) {
+        setNotice(data.message);
+      }
       setRequests((current) => current.filter((item) => item.id !== requestItem.id));
     } catch (error) {
       setActionError(error instanceof Error ? error.message : 'Could not process this request');
@@ -110,6 +115,11 @@ export default function SignupRequestsPage() {
         <Button variant="outline" asChild><Link href="/platform">Platform home</Link></Button>
       </div>
 
+      {notice && (
+        <p className="mb-4 rounded-md bg-muted px-3 py-2 text-sm" role="status">
+          {notice}
+        </p>
+      )}
       {actionError && (
         <p className="mb-4 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
           {actionError}

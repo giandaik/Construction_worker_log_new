@@ -26,6 +26,9 @@ export interface TenantInvitation extends Document {
   createdAt: Date;
   expiresAt: Date;
   status: 'pending' | 'claimed' | 'accepted' | 'revoked';
+  /** Name captured from the access request, so the invitee does not retype it. */
+  firstName?: string;
+  lastName?: string;
   claimId?: string;
   claimedAt?: Date;
   acceptedAt?: Date;
@@ -98,9 +101,15 @@ export function getLegacyUserRole(tenantRole: TenantRole): UserRole {
   return USER_ROLE_BY_TENANT_ROLE[tenantRole];
 }
 
+/**
+ * Stores the invitation, or refreshes the pending one for the same
+ * (tenant, email) pair. `reissued` is true when a previous pending invitation
+ * was replaced: its link stops working, which is what an operator retrying a
+ * stuck approval expects.
+ */
 export async function saveTenantInvitation(
   invitation: Omit<TenantInvitation, '_id'>,
-): Promise<void> {
+): Promise<{ reissued: boolean }> {
   const collection = await getInvitationCollection();
   const result = await collection.updateOne(
     {
@@ -115,6 +124,8 @@ export async function saveTenantInvitation(
   if (result.matchedCount > 1 || result.modifiedCount > 1) {
     throw new Error('Unexpected invitation update result');
   }
+
+  return { reissued: result.upsertedCount === 0 };
 }
 
 export async function removeTenantInvitation(token: string): Promise<void> {
@@ -144,6 +155,33 @@ export async function hasPendingTenantInvitation(email: string, tenantId: string
     status: 'pending',
     expiresAt: { $gt: new Date() },
   }));
+}
+
+/**
+ * The name an invitation was issued for, so /signup can prefill it. Only
+ * reachable with the 256-bit token, and it never reveals the invited email,
+ * the tenant, or the role.
+ */
+export async function findPendingInvitationProfile(
+  token: string,
+): Promise<{ firstName: string | null; lastName: string | null } | null> {
+  if (!/^[a-f0-9]{64}$/.test(token)) return null;
+
+  const collection = await getInvitationCollection();
+  const invitation = await collection.findOne(
+    {
+      tokenHash: hashInvitationToken(token),
+      status: 'pending',
+      expiresAt: { $gt: new Date() },
+    },
+    { projection: { firstName: 1, lastName: 1 } },
+  );
+  if (!invitation) return null;
+
+  return {
+    firstName: typeof invitation.firstName === 'string' ? invitation.firstName : null,
+    lastName: typeof invitation.lastName === 'string' ? invitation.lastName : null,
+  };
 }
 
 async function claimInvitation(

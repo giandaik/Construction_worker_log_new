@@ -191,6 +191,7 @@ export const sendRejectWorkLogEmail = async (
 
 export async function sendTenantInvitationEmail(payload: {
   email: string;
+  firstName?: string;
   tenantName: string;
   inviterName: string;
   tenantRole: string;
@@ -209,14 +210,17 @@ export async function sendTenantInvitationEmail(payload: {
   const inviterName = escapeHtml(payload.inviterName);
   const inviteUrl = escapeHtml(payload.inviteUrl);
   const subject = `Invitation to join ${payload.tenantName} on Sitely`;
-  const text = `${payload.inviterName} invited you to join ${payload.tenantName} as a ${roleLabel}.\n\nAccept the invitation: ${payload.inviteUrl}\n\nThis link expires in 7 days and can only be used once.`;
+  const inviteeFirstName = payload.firstName?.trim();
+  const greetingText = inviteeFirstName ? `Hello ${inviteeFirstName},\n\n` : '';
+  const greetingHtml = inviteeFirstName ? `<p>Hello ${escapeHtml(inviteeFirstName)},</p>` : '';
+  const text = `${greetingText}${payload.inviterName} invited you to join ${payload.tenantName} as a ${roleLabel}.\n\nAccept the invitation: ${payload.inviteUrl}\n\nThis link expires in 7 days and can only be used once.`;
 
   return sendSmtpEmail({
     from: getSenderEmail(),
     to: payload.email,
     subject,
     text,
-    html: `<p>${inviterName} invited you to join <strong>${tenantName}</strong> on Sitely as a ${escapeHtml(roleLabel)}.</p><p><a href="${inviteUrl}">Accept invitation</a></p><p>This link expires in 7 days and can only be used once.</p>`,
+    html: `${greetingHtml}<p>${inviterName} invited you to join <strong>${tenantName}</strong> on Sitely as a ${escapeHtml(roleLabel)}.</p><p><a href="${inviteUrl}">Accept invitation</a></p><p>This link expires in 7 days and can only be used once.</p>`,
   });
 }
 

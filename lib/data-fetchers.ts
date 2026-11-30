@@ -91,30 +91,3 @@ export async function createProject(projectData: {
     return null;
   }
 }
-
-/**
- * Create a new user
- */
-export async function createUser(userData: {
-  name: string;
-  email: string;
-}): Promise<UserWithId | null> {
-  try {
-    const response = await apiFetch('/api/users', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(userData),
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to create user');
-    }
-
-    return await response.json();
-  } catch (error) {
-    console.error('Error creating user:', error);
-    return null;
-  }
-} 
