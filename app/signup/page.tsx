@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,6 @@ function SignupForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const inviteToken = searchParams.get("invite");
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -37,6 +36,30 @@ function SignupForm() {
   const [requestLoading, setRequestLoading] = useState(false);
   const [requestError, setRequestError] = useState<string | null>(null);
   const [requestSubmitted, setRequestSubmitted] = useState(false);
+
+  // The invitation already carries the name the applicant typed when requesting
+  // access; prefill it so they only choose a password.
+  useEffect(() => {
+    if (!inviteToken) return;
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const res = await apiFetch(`/api/signup?invite=${encodeURIComponent(inviteToken)}`);
+        if (!res.ok) return;
+        const data = await res.json().catch(() => ({}));
+        if (cancelled) return;
+        if (typeof data.firstName === "string") setFirstName(data.firstName);
+        if (typeof data.lastName === "string") setLastName(data.lastName);
+      } catch {
+        // Prefill is best effort; the invitee can type the name.
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [inviteToken]);
 
   async function handleRequestSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -95,7 +118,7 @@ function SignupForm() {
       const res = await apiFetch("/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, inviteToken }),
+        body: JSON.stringify({ firstName, lastName, email, password, inviteToken }),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -221,16 +244,31 @@ function SignupForm() {
           <p className="text-sm text-muted-foreground">
             Create an account with the email address that received this invitation.
           </p>
-          <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
-            <Input
-              id="name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              autoComplete="name"
-            />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="first-name">First name</Label>
+              <Input
+                id="first-name"
+                type="text"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                required
+                maxLength={80}
+                autoComplete="given-name"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="last-name">Last name</Label>
+              <Input
+                id="last-name"
+                type="text"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                required
+                maxLength={80}
+                autoComplete="family-name"
+              />
+            </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>

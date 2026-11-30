@@ -6,6 +6,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 import { hash } from 'bcryptjs';
 import { jwtVerify, SignJWT } from 'jose';
 import { clearAllRateLimits } from '@/lib/rateLimit';
+import { hashInvitationToken } from '@/lib/tenant/invitations';
 
 const { sendInvitation, sendRequestNotification, sendRequestRejected } = vi.hoisted(() => ({
   sendInvitation: vi.fn(),
@@ -383,6 +384,106 @@ describe('tenant invitation flow', () => {
     expect((await mongoose.connection.collection('tenant_invitations').findOne({
       email: 'alex@example.test',
     }))?.status).toBe('accepted');
+  });
+
+  it('reissues a pending invitation instead of refusing a retried approval', async () => {
+    const { token } = await seedSuperAdmin();
+    const { POST: submitRequest } = await import('@/app/api/signup-requests/route');
+    await submitRequest(request('http://localhost/api/signup-requests', {
+      firstName: 'Alex',
+      lastName: 'Builder',
+      email: 'alex@example.test',
+      organizationName: 'North Works',
+    }));
+    const signupRequest = await mongoose.connection.collection('signup_requests').findOne({
+      email: 'alex@example.test',
+    });
+
+    // The previous approval stored this invitation and then failed to update
+    // the request status, leaving the operator with a retry and a live link.
+    const staleHash = hashInvitationToken('a'.repeat(64));
+    await mongoose.connection.collection('tenant_invitations').insertOne({
+      tokenHash: staleHash,
+      email: 'alex@example.test',
+      tenantId: TENANT_ID,
+      tenantRole: 'WORKER',
+      invitedBy: new mongoose.Types.ObjectId(),
+      createdAt: new Date(),
+      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      status: 'pending',
+    });
+
+    const { POST: decideRequest } = await import('@/app/api/platform/signup-requests/[id]/route');
+    const response = await decideRequest(
+      request('http://localhost/api/platform/signup-requests', {
+        action: 'approve',
+        tenantId: TENANT_ID.toString(),
+        tenantRole: 'MANAGER',
+      }, token),
+      { params: Promise.resolve({ id: signupRequest?._id.toString() ?? '' }) },
+    );
+    const payload = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(payload.reissued).toBe(true);
+    expect(sendInvitation).toHaveBeenCalledOnce();
+
+    const invitations = await mongoose.connection.collection('tenant_invitations')
+      .find({ email: 'alex@example.test' })
+      .toArray();
+    expect(invitations).toHaveLength(1);
+    expect(invitations[0].tokenHash).not.toBe(staleHash);
+    expect(invitations[0].tenantRole).toBe('MANAGER');
+    expect((await mongoose.connection.collection('signup_requests').findOne({
+      _id: signupRequest?._id,
+    }))?.status).toBe('approved');
+  });
+
+  it('prefills and keeps the name captured by the access request', async () => {
+    const { token } = await seedSuperAdmin();
+    const { POST: submitRequest } = await import('@/app/api/signup-requests/route');
+    await submitRequest(request('http://localhost/api/signup-requests', {
+      firstName: 'Alex',
+      lastName: 'Builder',
+      email: 'alex@example.test',
+      organizationName: 'North Works',
+    }));
+    const signupRequest = await mongoose.connection.collection('signup_requests').findOne({
+      email: 'alex@example.test',
+    });
+
+    const { POST: decideRequest } = await import('@/app/api/platform/signup-requests/[id]/route');
+    const approval = await decideRequest(
+      request('http://localhost/api/platform/signup-requests', {
+        action: 'approve',
+        tenantId: TENANT_ID.toString(),
+        tenantRole: 'WORKER',
+      }, token),
+      { params: Promise.resolve({ id: signupRequest?._id.toString() ?? '' }) },
+    );
+    expect(approval.status).toBe(200);
+    expect(sendInvitation.mock.calls[0][0].firstName).toBe('Alex');
+
+    const inviteToken = new URL(sendInvitation.mock.calls[0][0].inviteUrl).searchParams.get('invite');
+    const { GET, POST: signup } = await import('@/app/api/signup/route');
+
+    const prefill = await GET(new Request(`http://localhost/api/signup?invite=${inviteToken}`));
+    expect(prefill.status).toBe(200);
+    expect(await prefill.json()).toEqual({ firstName: 'Alex', lastName: 'Builder' });
+
+    const unknown = await GET(new Request(`http://localhost/api/signup?invite=${'b'.repeat(64)}`));
+    expect(unknown.status).toBe(404);
+
+    const created = await signup(request('http://localhost/api/signup', {
+      firstName: 'Alex',
+      lastName: 'Builder',
+      email: 'alex@example.test',
+      password: PASSWORD,
+      inviteToken,
+    }));
+    expect(created.status).toBe(201);
+    const user = await mongoose.connection.collection('users').findOne({ email: 'alex@example.test' });
+    expect(user?.name).toBe('Alex Builder');
   });
 
   it('prevents tenant administrators from accessing the signup-request queue', async () => {
