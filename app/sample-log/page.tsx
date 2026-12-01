@@ -21,7 +21,7 @@ const copy = {
   en: {
     badge: "Sample daily log",
     title: "What a signed log looks like",
-    sub: "A filled record, exactly as it reaches the file. All data below is example data.",
+    sub: "A filled record, as it reaches the file. Everything below is example data.",
     docHeader: "DAILY WORK LOG",
     site: "Site",
     date: "Date",
@@ -50,15 +50,15 @@ const copy = {
     sigOwnerLabel: "Owner",
     sigNote: "Both parties sign before the log is locked. After completion, the record cannot be edited or removed.",
     ctaTitle: "This takes about two minutes on site.",
-    ctaSub: "Request access, get your invitation by email, and log the first shift the same day.",
+    ctaSub: "Send a request, get an invitation by email, and log the first shift the same day.",
     cta: "Request access",
     back: "Back to homepage",
-    mock: "Example data — not a real site",
+    mock: "Example data, not a real site",
   },
   el: {
     badge: "Δείγμα ημερήσιου δελτίου",
     title: "Πώς μοιάζει ένα υπογεγραμμένο δελτίο",
-    sub: "Ένα συμπληρωμένο δελτίο, όπως ακριβώς φτάνει στο αρχείο. Όλα τα στοιχεία παρακάτω είναι παραδείγματα.",
+    sub: "Ένα συμπληρωμένο δελτίο, όπως φτάνει στο αρχείο. Όλα τα στοιχεία παρακάτω είναι παραδείγματα.",
     docHeader: "ΗΜΕΡΗΣΙΟ ΔΕΛΤΙΟ ΕΡΓΑΣΙΑΣ",
     site: "Έργο",
     date: "Ημερομηνία",
@@ -87,10 +87,10 @@ const copy = {
     sigOwnerLabel: "Ιδιοκτήτης",
     sigNote: "Και τα δύο μέρη υπογράφουν πριν κλειδώσει το δελτίο. Μετά την ολοκλήρωση, το αρχείο δεν μπορεί να τροποποιηθεί ή να διαγραφεί.",
     ctaTitle: "Αυτό παίρνει περίπου δύο λεπτά στο εργοτάξιο.",
-    ctaSub: "Ζητήστε πρόσβαση, λάβετε την πρόσκληση με email και καταγράψτε την πρώτη βάρδια την ίδια μέρα.",
+    ctaSub: "Στείλτε αίτημα, λάβετε την πρόσκληση με email και καταγράψτε την πρώτη βάρδια την ίδια μέρα.",
     cta: "Ζητήστε πρόσβαση",
     back: "Επιστροφή στην αρχική",
-    mock: "Παραδειγματικά στοιχεία — όχι πραγματικό έργο",
+    mock: "Παραδειγματικά στοιχεία, όχι πραγματικό έργο",
   },
 } as const
 
@@ -231,7 +231,7 @@ export default function SampleLogPage() {
                 <div className="text-center">
                   <HardHat className="mx-auto h-8 w-8 text-primary" aria-hidden />
                   <p className="mt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                    Photo attached — 3 images
+                    3 photos attached
                   </p>
                 </div>
               </div>

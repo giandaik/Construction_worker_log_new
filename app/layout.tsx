@@ -23,7 +23,7 @@ const fontDisplay = Fira_Sans_Condensed({
 export const metadata = {
   title: 'Sitely — End-of-shift log, signed on site',
   description:
-    'One record per day: the work done, crew by trade, equipment hours, materials with quantity and unit, drawing references, photos, weather and both signatures. Logged on the phone at the site, synced to the office, works offline.',
+    'One record per day: the work done, crew by trade, equipment hours, materials with quantity and unit, drawing references, photos, weather and both signatures. You fill it in on the phone at the site, it syncs to the office by itself, and it works with no signal.',
 }
 
 /**
