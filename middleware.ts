@@ -360,6 +360,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|sitely-logo.png|hero-construction.jpg|screenshots/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sitely-logo.png|elevation-site4.svg|screenshots/).*)",
   ],
 };

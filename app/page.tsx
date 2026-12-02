@@ -430,30 +430,33 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero — full-bleed photo, headline over the sky */}
+      {/* Hero — the site's own drawing (Site 4, elevation A–A), not a stock photo */}
       <main id="main" className="scroll-smooth">
-        <section className="relative min-h-[560px] overflow-hidden border-b border-border">
-        <Image
-          src="/hero-construction.jpg"
+        <section className="relative isolate overflow-hidden border-b border-border">
+        {/* The hero's only image, and it is vector: crisp at any density, no shoot */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/elevation-site4.svg"
           alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
+          aria-hidden
+          width={1000}
+          height={860}
+          className="pointer-events-none absolute top-1/2 -z-10 w-[150%] max-w-none -translate-y-1/2 opacity-25 -right-[30%] lg:w-[61%] lg:max-w-[900px] lg:opacity-100 lg:-right-[4%]"
         />
-        {/* Readability + brand gradients */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-background/10" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" aria-hidden />
-        <div className="blueprint-grid absolute inset-0 opacity-40" aria-hidden />
+        {/* Paper washes: the copy column never sits on the drawing */}
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-background/90 to-background/60 lg:bg-gradient-to-r lg:from-background lg:via-background/90 lg:via-[58%] lg:to-transparent"
+          aria-hidden
+        />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
-        <div className="container relative flex min-h-[560px] items-center px-4 py-24">
+        <div className="container relative flex min-h-[600px] items-center px-4 py-20 lg:min-h-[760px]">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-primary/50 bg-background/80 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-foreground backdrop-blur">
               <WifiOff className="h-3.5 w-3.5" aria-hidden />
               {t.heroBadge}
             </p>
-            <h1 className="mt-5 font-display text-4xl font-bold uppercase leading-tight tracking-wide sm:text-5xl">
+            <h1 className="mt-5 font-display text-4xl font-bold uppercase leading-tight tracking-wide sm:text-5xl lg:text-6xl">
               {t.heroTitle}
             </h1>
             <p className="mt-5 max-w-lg text-lg font-medium text-foreground">{t.heroSub}</p>
