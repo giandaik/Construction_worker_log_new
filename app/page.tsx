@@ -444,7 +444,7 @@ export default function LandingPage() {
           aria-hidden
           width={1000}
           height={860}
-          className="pointer-events-none absolute top-1/2 -z-10 w-[150%] max-w-none -translate-y-1/2 opacity-25 -right-[30%] lg:w-[61%] lg:max-w-[900px] lg:opacity-100 lg:-right-[4%] dark:hidden"
+          className="pointer-events-none absolute top-1/2 -z-10 w-[150%] max-w-none -translate-y-1/2 opacity-25 -right-[30%] lg:w-[61%] lg:max-w-[900px] lg:opacity-100 lg:right-0 lg:translate-x-[3.5%] dark:hidden"
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -453,7 +453,7 @@ export default function LandingPage() {
           aria-hidden
           width={1000}
           height={860}
-          className="pointer-events-none absolute top-1/2 -z-10 hidden w-[150%] max-w-none -translate-y-1/2 opacity-25 -right-[30%] dark:block lg:w-[61%] lg:max-w-[900px] lg:opacity-100 lg:-right-[4%]"
+          className="pointer-events-none absolute top-1/2 -z-10 hidden w-[150%] max-w-none -translate-y-1/2 opacity-25 -right-[30%] dark:block lg:w-[61%] lg:max-w-[900px] lg:opacity-100 lg:right-0 lg:translate-x-[3.5%]"
         />
         {/* Paper washes: the copy column never sits on the drawing */}
         <div
