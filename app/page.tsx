@@ -434,6 +434,9 @@ export default function LandingPage() {
       <main id="main" className="scroll-smooth">
         <section className="relative isolate overflow-hidden border-b border-border">
         {/* The hero's only image, and it is vector: crisp at any density, no shoot */}
+        {/* Two inks, one geometry: the paper print for light, the light-ink variant for
+            the asphalt ground. Class-based (not prefers-color-scheme) because the theme
+            toggle is class-based. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/elevation-site4.svg"
@@ -441,7 +444,16 @@ export default function LandingPage() {
           aria-hidden
           width={1000}
           height={860}
-          className="pointer-events-none absolute top-1/2 -z-10 w-[150%] max-w-none -translate-y-1/2 opacity-25 -right-[30%] lg:w-[61%] lg:max-w-[900px] lg:opacity-100 lg:-right-[4%]"
+          className="pointer-events-none absolute top-1/2 -z-10 w-[150%] max-w-none -translate-y-1/2 opacity-25 -right-[30%] lg:w-[61%] lg:max-w-[900px] lg:opacity-100 lg:-right-[4%] dark:hidden"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/elevation-site4-dark.svg"
+          alt=""
+          aria-hidden
+          width={1000}
+          height={860}
+          className="pointer-events-none absolute top-1/2 -z-10 hidden w-[150%] max-w-none -translate-y-1/2 opacity-25 -right-[30%] dark:block lg:w-[61%] lg:max-w-[900px] lg:opacity-100 lg:-right-[4%]"
         />
         {/* Paper washes: the copy column never sits on the drawing */}
         <div
@@ -724,7 +736,7 @@ export default function LandingPage() {
 
       {/* Offline highlight */}
       <section className="border-y border-border bg-foreground text-background">
-        <div className="blueprint-grid container px-4 py-16 md:py-24">
+        <div className="blueprint-grid blueprint-grid-inverse container px-4 py-16 md:py-24">
           <div className="grid gap-10 md:grid-cols-2 md:items-center">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-background/20 bg-background/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest">

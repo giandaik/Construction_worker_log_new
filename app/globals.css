@@ -146,9 +146,34 @@
     );
   }
 
+  /*
+   * Blueprint grid — the drafting sheet behind the auth screens and the offline band.
+   * Light: 5 % ink on paper. Dark has its own ink: a cool drafting blue at a higher
+   * alpha, with a 120 px major line, because 5 % white on asphalt measured 1.27:1 and
+   * read as a flat black page. Measured after the change: ~2.0:1 minor, ~3.4:1 major.
+   */
   .blueprint-grid {
     background-image: linear-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1px),
       linear-gradient(90deg, hsl(var(--foreground) / 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .dark .blueprint-grid {
+    background-image: linear-gradient(hsl(205 72% 66% / 0.34) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(205 72% 66% / 0.34) 1px, transparent 1px),
+      linear-gradient(hsl(205 72% 66% / 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(205 72% 66% / 0.16) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  }
+
+  /*
+   * The offline band paints its own surface (bg-foreground / text-background), so it
+   * is inverted in both themes and a grid drawn in --foreground vanishes into it.
+   * Draw that grid in --background instead — the colour of the band's own ink.
+   */
+  .blueprint-grid.blueprint-grid-inverse {
+    background-image: linear-gradient(hsl(var(--background) / 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--background) / 0.22) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
